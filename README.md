@@ -2,17 +2,17 @@
 
 ## 1. Project Overview
 
-This project focuses on analyzing supply chain and inventory operations using **MySQL 8.0+**.
+This project demonstrates an end-to-end **Supply Chain and Inventory Analytics workflow using MySQL 8.0+**, focused on identifying operational inefficiencies and supporting data-driven business decisions.
 
-The objective is to transform relational operational data into meaningful business insights by analyzing inventory levels, product demand, supplier performance, purchase orders, sales, returns and warehouse operations.
+The analysis uses seven related operational datasets covering inventory, products, purchase orders, sales, returns, suppliers and warehouses.
 
-The project follows a structured SQL workflow covering database preparation, data quality assessment, data cleaning, exploratory data analysis and advanced business analysis.
+The primary objective is to understand how inventory, procurement and demand interact, identify areas of operational risk, and evaluate opportunities to improve inventory utilization, purchasing efficiency and supply chain performance.
 
-Rather than focusing only on writing SQL queries, the project demonstrates how SQL can support operational decision-making and identify opportunities to improve inventory management, procurement efficiency and business performance.
+Rather than focusing only on SQL query development, this project emphasizes the application of SQL to practical business problems, analytical reasoning, data quality assessment and evidence-based recommendations.
 
 ## 2. Business Objectives
 
-The project aims to answer important business questions:
+The analysis addresses the following business questions:
 
 - Which products contribute the most to inventory value?
 - How is sales performance changing over time?
@@ -24,21 +24,24 @@ The project aims to answer important business questions:
 - How is inventory distributed across warehouses?
 - How can inventory and procurement decisions be improved using demand and purchase-order information?
 
+The broader business objective is to balance current operational efficiency with future inventory availability and business growth.
+
 ## 3. Technology Stack
 
-| Technology | Purpose |
+| Technology | Application |
 |---|---|
-| MySQL 8.0+ | Database management and SQL analysis |
-| MySQL Workbench | SQL development and query execution |
-| SQL | Data preparation, validation, EDA and business analysis |
-| Git & GitHub | Version control and project publication |
-| Markdown | Project documentation |
+| MySQL 8.0+ | Relational database management and SQL analysis |
+| MySQL Workbench | Database exploration and query execution |
+| SQL | Data validation, transformation, EDA and business analysis |
+| Git | Version control |
+| GitHub | Source code management and project publication |
+| Markdown | Technical and business documentation |
 
 ## 4. Dataset Overview
 
-The project uses a relational supply chain dataset containing seven operational tables.
+The project uses seven related operational datasets.
 
-| Table | Records | Description |
+| Dataset | Records | Description |
 |---|---:|---|
 | Inventory | 10,600 | Product stock and warehouse inventory records |
 | Products | 77 | Product details, categories and pricing information |
@@ -47,26 +50,29 @@ The project uses a relational supply chain dataset containing seven operational 
 | Sales Orders | 5,719 | Customer sales transactions |
 | Suppliers | 12 | Supplier information |
 | Warehouses | 5 | Warehouse information |
+| **Total** | **28,508** | **Seven operational datasets** |
 
-The cleaned tables are stored in the analytical database:
+The cleaned analytical tables are stored in the MySQL database:
 
-` supply_chain_analytics_clean `
+`supply_chain_analytics_clean`
 
-The project uses a staging-to-clean analytical workflow to separate imported data from the tables used for analysis.
+A staging-to-clean analytical workflow separates imported source data from the tables used for business analysis.
 
-## 5. Project Workflow
+## 5. Analytical Workflow
+
+The project follows a structured SQL workflow.
 
 ### Phase 1 — Database Setup and Architecture
 
 - Created the MySQL database environment.
-- Imported the source datasets.
-- Organized the data into staging tables.
+- Imported the seven source datasets.
+- Organized imported records into staging tables.
 - Examined table structures and relationships.
-- Identified primary-key and foreign-key relationships.
+- Investigated primary-key and foreign-key relationships.
 
 ### Phase 2 — Data Quality Assessment
 
-Performed checks to identify:
+Performed systematic checks to identify:
 
 - Missing and NULL values.
 - Duplicate records.
@@ -74,30 +80,31 @@ Performed checks to identify:
 - Referential integrity issues.
 - Business-rule violations.
 - Unmatched records between related tables.
+- Date-related anomalies.
 
-### Phase 3 — Data Cleaning
+### Phase 3 — Data Cleaning and Analytical Preparation
 
 - Prepared cleaned analytical tables.
 - Addressed identified data quality issues.
 - Standardized relevant fields.
-- Preserved a separation between staging and cleaned datasets.
+- Maintained separation between staging and cleaned datasets.
 
 ### Phase 4 — Exploratory Data Analysis
 
-Analyzed the operational data to understand:
+Explored the operational data to understand:
 
-- Inventory distribution.
+- Inventory distribution and stock levels.
 - Product and category performance.
-- Sales patterns.
+- Sales and demand patterns.
 - Supplier activity.
 - Purchase-order behavior.
-- Warehouse-level stock distribution.
+- Warehouse-level inventory distribution.
 
-### Phase 5 — Advanced SQL Analysis
+### Phase 5 — Business and Advanced SQL Analysis
 
-Developed business-focused queries using advanced SQL techniques.
+Developed business-focused analytical queries to investigate operational performance and support decision-making.
 
-| Analysis | Business purpose |
+| Analysis | Business Objective |
 |---|---|
 | ABC Inventory Classification | Identify high-value inventory using Pareto analysis |
 | Month-over-Month Sales Growth | Understand changes in sales performance |
@@ -113,13 +120,16 @@ Developed business-focused queries using advanced SQL techniques.
 ## 6. SQL Skills Demonstrated
 
 ### Data Retrieval and Transformation
+
 - SELECT statements
 - WHERE and HAVING
 - GROUP BY and ORDER BY
 - CASE expressions
 - NULL handling using COALESCE and NULLIF
+- Conditional aggregations
 
 ### Relational SQL
+
 - INNER JOIN
 - LEFT JOIN
 - Multiple-table joins
@@ -127,6 +137,7 @@ Developed business-focused queries using advanced SQL techniques.
 - Common Table Expressions (CTEs)
 
 ### Advanced SQL
+
 - Window functions
 - ROW_NUMBER()
 - RANK() and ranking logic
@@ -134,38 +145,56 @@ Developed business-focused queries using advanced SQL techniques.
 - Running totals
 - Cumulative percentages
 - Moving averages
-- Conditional aggregations
+- Multi-stage CTE-based analytical queries
 
-### Analytical Techniques
+### Business Analytics Techniques
+
 - ABC/Pareto classification
-- Trend analysis
+- Sales trend analysis
 - Supplier risk classification
 - Demand segmentation
 - Inventory prioritization
 - Replenishment gap analysis
 - Return-rate analysis
+- Inventory and procurement alignment
 
 ## 7. Key Business Insights
 
-The analysis identified several areas requiring management attention:
+The analysis identified several operational areas requiring management attention.
 
-1. **Inventory Optimization:** Some product and warehouse combinations require closer review because available stock may not align with recent demand.
+**1. Inventory Optimization**
 
-2. **Procurement Reliability:** Purchase-order records require reconciliation before outstanding quantities can be treated as confirmed incoming supply.
+Product and warehouse combinations require closer review where available inventory may not align with recent demand. Inventory age, stock levels and demand should be considered together when evaluating inventory efficiency.
 
-3. **Supplier Monitoring:** Supplier delivery performance and procurement exposure should be monitored to reduce potential supply risks.
+**2. Procurement Reliability**
 
-4. **Category Performance:** Estimated profitability and productivity differ across categories, indicating a need for category-specific purchasing and inventory strategies.
+Purchase-order records require reconciliation before outstanding quantities can be treated as confirmed incoming supply. Procurement decisions should account for delivery status and incomplete or unverified records.
 
-5. **Warehouse Operations:** Differences in warehouse inventory productivity provide opportunities to investigate stock allocation and operational performance.
+**3. Supplier Performance and Risk**
 
-6. **Replenishment Planning:** Inventory freshness, recent demand, safety stock and purchase-order reliability should all be considered before making purchasing decisions.
+Supplier delivery performance and procurement exposure should be monitored to identify potential supply risks and improve purchasing reliability.
 
-Refer to the Business Insights report in `Sql/07_business_insights/` for the detailed findings and recommendations.
+**4. Category Performance**
 
-## 8. Data Limitations and Assumptions
+Estimated profitability and inventory productivity differ across categories, indicating opportunities for category-specific purchasing and inventory strategies.
 
-The analysis has several important limitations:
+**5. Warehouse Operations**
+
+Differences in warehouse inventory productivity provide opportunities to investigate stock allocation and operational performance.
+
+**6. Replenishment Planning**
+
+Inventory freshness, recent demand, reorder requirements, safety stock and purchase-order reliability should be considered together before making replenishment decisions.
+
+For detailed findings, supporting SQL evidence and recommendations, refer to:
+
+- [Executive Business Report](reports/01_Executive_Business_Report.md)
+- [SQL Analysis Evidence Register](reports/02_SQL_Analysis_Evidence_Register.md)
+- [Detailed Business Insights](Sql/07_business_insights/Supply_Chain_Business_Insights.md)
+
+## 8. Data Limitations and Analytical Assumptions
+
+The analysis considers several important limitations:
 
 - Inventory records contain snapshots from different dates, so inventory freshness must be considered.
 - Purchase-order quantities and delivery statuses require reconciliation before being interpreted as confirmed incoming stock.
@@ -173,54 +202,86 @@ The analysis has several important limitations:
 - Estimated profitability uses current product master prices and costs against historical sales; it should not be interpreted as actual historical profit.
 - Warehouse productivity differences indicate areas for investigation but do not independently establish their underlying causes.
 
-These limitations are considered when interpreting the analytical results and developing business recommendations.
+These limitations are important when interpreting analytical results and developing business recommendations.
+
+The project distinguishes between directly observed data, calculated estimates and operational assumptions to avoid overstating business conclusions.
 
 ## 9. Project Structure
 
 ```text
-sql project/
+supply-chain-inventory-analytics/
 │
 ├── Sql/
+│   │
 │   ├── 01_database_setup/
+│   │   └── Database creation and setup queries
+│   │
 │   ├── 02_data_quality/
+│   │   └── Primary-key, relationship and data quality checks
+│   │
 │   ├── 03_data_cleaning/
+│   │   └── Clean analytical table preparation
+│   │
 │   ├── 04_exploratory_data_analysis/
+│   │   └── Inventory, sales and supply chain EDA
+│   │
+│   ├── 05_business_analysis/
+│   │   └── Business question-based SQL analysis
+│   │
 │   ├── 06_advanced_analysis/
+│   │   └── Advanced supply chain analysis
+│   │
 │   └── 07_business_insights/
+│       └── Supply_Chain_Business_Insights.md
 │
 ├── data/
+│   ├── inventory_clean.csv
+│   ├── products_clean.csv
+│   ├── purchase_orders_clean.csv
+│   ├── returns_clean.csv
+│   ├── sales_orders_clean.csv
+│   ├── suppliers_clean.csv
+│   └── warehouses_clean.csv
 │
 ├── documentation/
+│   ├── database_schema.md
+│   ├── data_dictionary.md
+│   └── data_quality_and_cleaning.md
 │
 ├── reports/
+│   ├── 01_Executive_Business_Report.md
+│   └── 02_SQL_Analysis_Evidence_Register.md
 │
+├── .gitignore
 └── README.md
 ```
 
 ## 10. Business Value
 
-This project demonstrates how SQL can be applied to real-world business problems rather than being limited to basic data retrieval.
+This project demonstrates how SQL can be applied to operational business problems rather than being limited to basic data retrieval.
 
-The analysis supports better understanding of:
+The analytical work supports better understanding of:
 
-- Inventory utilization and replenishment.
-- Procurement and supplier reliability.
+- Inventory utilization and replenishment requirements.
+- Procurement efficiency and supplier reliability.
 - Product and category performance.
 - Warehouse inventory distribution.
 - Data quality and analytical reliability.
+- The relationship between demand, available stock and incoming supply.
 
-The findings provide a foundation for management to investigate operational inefficiencies and make more informed supply chain decisions.
+The findings provide a foundation for management to investigate operational inefficiencies, evaluate purchasing decisions and make more informed supply chain decisions.
 
 ## 11. Conclusion
 
-The Supply Chain & Inventory Analytics project demonstrates an end-to-end SQL analytical workflow, from relational data preparation and quality assessment to advanced business analysis.
+The Supply Chain & Inventory Analytics project demonstrates a structured SQL-based analytical workflow, from relational data preparation and quality assessment to exploratory analysis and advanced business investigation.
 
-It showcases practical use of MySQL, relational joins, CTEs, window functions, analytical aggregations and business-oriented SQL techniques.
+It showcases practical application of MySQL, relational joins, CTEs, window functions, analytical aggregations and business-oriented SQL techniques.
 
-The primary focus is to demonstrate the ability to work with structured business data, investigate operational problems, interpret analytical results and communicate meaningful recommendations.
+The primary focus is to demonstrate the ability to work with structured operational data, investigate business problems, interpret analytical results and communicate meaningful recommendations.
 
 ---
 
 **Project Domain:** Supply Chain & Inventory Analytics  
 **Primary Technology:** MySQL 8.0+  
-**Project Type:** SQL-Based Data Analytics Portfolio Project
+**Project Type:** SQL-Based Data Analytics Portfolio Project  
+**Version Control:** Git and GitHub
