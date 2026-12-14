@@ -1,0 +1,25 @@
+
+# Temporary and system files
+Thumbs.db
+.DS_Store
+*.log
+*.tmp
+
+# Python environment and cache
+__pycache__/
+.venv/
+venv/
+*.pyc
+
+# Credentials and environment files
+.env
+.env.*
+!.env.example
+
+# Editor settings
+.vscode/
+
+# Backup files
+*.bak
+*.old
+*.sql~
